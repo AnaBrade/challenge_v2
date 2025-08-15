@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Provider } from "@/components/ui/provider";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Rick & Morty Challenge",
@@ -14,7 +15,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <Provider>{children}</Provider>
+        <Provider>
+          {children}
+          <Footer />
+        </Provider>
       </body>
     </html>
   );
