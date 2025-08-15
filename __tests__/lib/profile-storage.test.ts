@@ -162,4 +162,37 @@ describe('Profile Storage', () => {
       expect(result).toBe(false)
     })
   })
+
+  describe('Server-side rendering (SSR) cases', () => {
+    const originalWindow = global.window
+
+    beforeEach(() => {
+      // Mock typeof window === 'undefined'
+      delete (global as any).window
+    })
+
+    afterEach(() => {
+      // Restore window object
+      global.window = originalWindow
+    })
+
+    it('getProfile should return null when window is undefined', () => {
+      const result = getProfile()
+      expect(result).toBeNull()
+    })
+
+    it('setProfile should not throw when window is undefined', () => {
+      const profile = { username: 'testuser', jobTitle: 'developer' }
+      expect(() => setProfile(profile)).not.toThrow()
+    })
+
+    it('removeProfile should not throw when window is undefined', () => {
+      expect(() => removeProfile()).not.toThrow()
+    })
+
+    it('hasValidProfile should return false when window is undefined', () => {
+      const result = hasValidProfile()
+      expect(result).toBe(false)
+    })
+  })
 })
