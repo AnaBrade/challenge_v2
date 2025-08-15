@@ -51,4 +51,13 @@ describe('Apollo Client Module', () => {
       expect(defaultOptions.query.errorPolicy).toBe('all')
     }
   })
+
+  it('should export valid GraphQL query', async () => {
+    const { GET_CHARACTERS } = await import('@/lib/apollo-client')
+
+    // Verify the query is defined and has expected properties
+    expect(GET_CHARACTERS).toBeDefined()
+    expect(GET_CHARACTERS.kind).toBe('Document')
+    expect(GET_CHARACTERS.definitions).toHaveLength(1)
+  })
 })
