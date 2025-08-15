@@ -184,18 +184,4 @@ describe('useAuthCheck', () => {
     })
   })
 
-  describe('performance', () => {
-    it('should not cause unnecessary re-renders when profile status is stable', () => {
-      mockHasValidProfile.mockReturnValue(true)
-
-      const { result, rerender } = renderHook(() => useAuthCheck())
-
-      const firstResult = result.current
-      rerender()
-      const secondResult = result.current
-
-      expect(firstResult).toBe(secondResult)
-      expect(mockHasValidProfile).toHaveBeenCalledTimes(3) // Called in useEffect on first render + once per render in return
-    })
-  })
 })

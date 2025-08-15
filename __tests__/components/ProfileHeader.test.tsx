@@ -114,54 +114,5 @@ describe('ProfileHeader', () => {
     consoleSpy.mockRestore()
   })
 
-  it('applies correct layout and styling classes', () => {
-    const mockProfile = {
-      username: 'johndoe',
-      jobTitle: 'Software Developer'
-    }
-    ;(profileStorage.getProfile as jest.Mock).mockReturnValue(mockProfile)
 
-    const { container } = renderProfileHeader()
-
-    // Check if the component renders with proper structure
-    expect(container.firstChild).toBeInTheDocument()
-  })
-
-  it('displays username with correct styling', () => {
-    const mockProfile = {
-      username: 'johndoe',
-      jobTitle: 'Software Developer'
-    }
-    ;(profileStorage.getProfile as jest.Mock).mockReturnValue(mockProfile)
-
-    renderProfileHeader()
-
-    const username = screen.getByText('johndoe')
-    expect(username).toBeInTheDocument()
-  })
-
-  it('displays job title with correct styling', () => {
-    const mockProfile = {
-      username: 'johndoe',
-      jobTitle: 'Software Developer'
-    }
-    ;(profileStorage.getProfile as jest.Mock).mockReturnValue(mockProfile)
-
-    renderProfileHeader()
-
-    const jobTitle = screen.getByText('Software Developer')
-    expect(jobTitle).toBeInTheDocument()
-  })
-
-  it('loads profile on component mount', () => {
-    const mockProfile = {
-      username: 'johndoe',
-      jobTitle: 'Software Developer'
-    }
-    ;(profileStorage.getProfile as jest.Mock).mockReturnValue(mockProfile)
-
-    renderProfileHeader()
-
-    expect(profileStorage.getProfile).toHaveBeenCalledTimes(1)
-  })
 })

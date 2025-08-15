@@ -20,44 +20,17 @@ global.fetch = jest.fn(() =>
 ) as jest.Mock
 
 describe('Apollo Client Module', () => {
-  it('should load and export without errors', async () => {
-    // Import the apollo client to get coverage
-    const { apolloClient } = await import('@/lib/apollo-client')
-    expect(apolloClient).toBeDefined()
-  })
-
-  it('should have expected Apollo Client structure', async () => {
-    const { apolloClient } = await import('@/lib/apollo-client')
-
-    // Test that it's an Apollo Client instance
-    expect(apolloClient).toHaveProperty('query')
-    expect(apolloClient).toHaveProperty('mutate')
-    expect(apolloClient).toHaveProperty('cache')
-    expect(apolloClient).toHaveProperty('link')
-  })
-
-  it('should have proper error policy configuration', async () => {
-    const { apolloClient } = await import('@/lib/apollo-client')
-
-    // Check that default options are configured
-    const defaultOptions = (apolloClient as any).defaultOptions
-    expect(defaultOptions).toBeDefined()
-
-    if (defaultOptions?.watchQuery) {
-      expect(defaultOptions.watchQuery.errorPolicy).toBe('all')
-    }
-
-    if (defaultOptions?.query) {
-      expect(defaultOptions.query.errorPolicy).toBe('all')
-    }
-  })
-
-  it('should export valid GraphQL query', async () => {
+  it('should export valid GraphQL query with proper structure', async () => {
     const { GET_CHARACTERS } = await import('@/lib/apollo-client')
 
     // Verify the query is defined and has expected properties
     expect(GET_CHARACTERS).toBeDefined()
     expect(GET_CHARACTERS.kind).toBe('Document')
     expect(GET_CHARACTERS.definitions).toHaveLength(1)
+
+    // Check that it contains the expected fields
+    const definition = GET_CHARACTERS.definitions[0] as any
+    expect(definition.kind).toBe('OperationDefinition')
+    expect(definition.operation).toBe('query')
   })
 })

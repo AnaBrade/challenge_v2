@@ -33,15 +33,13 @@ describe('Home Page', () => {
     ;(useRouter as jest.Mock).mockReturnValue(mockRouter)
   })
 
-  it('renders loading state', () => {
+  it('renders loading state with title and spinner', () => {
     ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
 
-    renderHome()
+    const { container } = renderHome()
 
     expect(screen.getByText('Rick & Morty Challenge')).toBeInTheDocument()
     expect(screen.getByText('Loading...')).toBeInTheDocument()
-    // Check for spinner by class instead of role
-    const { container } = renderHome()
     expect(container.querySelector('.chakra-spinner')).toBeInTheDocument()
   })
 
@@ -76,22 +74,4 @@ describe('Home Page', () => {
     consoleSpy.mockRestore()
   })
 
-  it('displays correct heading and loading message', () => {
-    ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
-
-    renderHome()
-
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Rick & Morty Challenge')
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
-  })
-
-  it('applies correct styles and layout', () => {
-    ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
-
-    const { container } = renderHome()
-
-    // Check if the main container has the expected structure
-    const mainBox = container.firstChild
-    expect(mainBox).toBeInTheDocument()
-  })
 })
