@@ -38,8 +38,8 @@ export default function Home() {
       <Heading as="h1" size="lg" mb={4}>
         {messages.pages.home}
       </Heading>
-      <Spinner size="lg" color="blue.500" mb={4} />
-      <Text color="gray.600">
+      <Spinner size="lg" mb={4} />
+      <Text>
         {messages.states.loading}
       </Text>
     </Box>

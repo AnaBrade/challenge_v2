@@ -24,10 +24,10 @@ export default function InformationPage() {
         <Heading as="h1" size="xl" mb={4}>
           {messages.pages.information}
         </Heading>
-        <Text color="gray.600" mb={6}>
+        <Text mb={6}>
           Character grid will be added in Phase 6
         </Text>
-        <Text fontSize="sm" color="gray.500">
+        <Text fontSize="sm">
           This page will contain the CharacterGrid, Pagination, and CharacterModal components.
         </Text>
       </Box>

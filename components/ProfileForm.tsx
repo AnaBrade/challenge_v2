@@ -162,7 +162,6 @@ export function ProfileForm({ initialValues, onSubmit }: ProfileFormProps) {
           <Button
             type="submit"
             width="full"
-            colorScheme="blue"
             size="lg"
             loading={isSubmitting}
             disabled={isSubmitting}

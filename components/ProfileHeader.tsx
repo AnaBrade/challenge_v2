@@ -32,13 +32,13 @@ export function ProfileHeader() {
   }
 
   return (
-    <Box p={4} borderBottom="1px" borderColor="gray.200" bg="gray.50">
+    <Box p={4} borderBottom="1px">
       <Flex align="center" maxWidth="1200px" mx="auto">
         <Box>
           <Text fontWeight="semibold" fontSize="md">
             {profile.username}
           </Text>
-          <Text fontSize="sm" color="gray.600">
+          <Text fontSize="sm">
             {profile.jobTitle}
           </Text>
         </Box>
