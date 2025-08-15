@@ -33,13 +33,19 @@ export default function Home() {
       alignItems="center" 
       justifyContent="center" 
       minHeight="100vh"
-      p={8}
+      p={{ base: 4, md: 8 }}
+      px={{ base: 4, sm: 6, md: 8 }}
     >
-      <Heading as="h1" size="lg" mb={4}>
+      <Heading 
+        as="h1" 
+        size={{ base: "md", md: "lg" }} 
+        mb={4}
+        textAlign="center"
+      >
         {messages.pages.home}
       </Heading>
-      <Spinner size="lg" mb={4} />
-      <Text>
+      <Spinner size={{ base: "md", md: "lg" }} mb={4} />
+      <Text textAlign="center" fontSize={{ base: "sm", md: "md" }}>
         {messages.states.loading}
       </Text>
     </Box>

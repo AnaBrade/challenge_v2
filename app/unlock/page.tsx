@@ -40,14 +40,25 @@ function UnlockPageContent() {
 
   if (isLoading) {
     return (
-      <Box p={8} maxWidth="600px" mx="auto" textAlign="center">
-        <Text>{messages.states.loading}</Text>
+      <Box 
+        p={{ base: 4, md: 8 }} 
+        maxWidth="600px" 
+        mx="auto" 
+        textAlign="center"
+        px={{ base: 4, sm: 6, md: 8 }}
+      >
+        <Text fontSize={{ base: "sm", md: "md" }}>{messages.states.loading}</Text>
       </Box>
     )
   }
 
   return (
-    <Box p={8} maxWidth="600px" mx="auto">
+    <Box 
+      p={{ base: 4, md: 8 }} 
+      maxWidth="600px" 
+      mx="auto"
+      px={{ base: 4, sm: 6, md: 8 }}
+    >
       <ProfileForm 
         initialValues={existingProfile}
         onSubmit={handleSubmit}
@@ -59,8 +70,14 @@ function UnlockPageContent() {
 export default function UnlockPage() {
   return (
     <Suspense fallback={
-      <Box p={8} maxWidth="600px" mx="auto" textAlign="center">
-        <Text>{messages.states.loading}</Text>
+      <Box 
+        p={{ base: 4, md: 8 }} 
+        maxWidth="600px" 
+        mx="auto" 
+        textAlign="center"
+        px={{ base: 4, sm: 6, md: 8 }}
+      >
+        <Text fontSize={{ base: "sm", md: "md" }}>{messages.states.loading}</Text>
       </Box>
     }>
       <UnlockPageContent />

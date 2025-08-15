@@ -122,13 +122,23 @@ export function ProfileForm({ initialValues, onSubmit }: ProfileFormProps) {
   }
 
   return (
-    <Box maxWidth="400px" mx="auto" p={6}>
-      <Heading as="h1" size="lg" mb={6} textAlign="center">
+    <Box 
+      maxWidth={{ base: "100%", sm: "400px" }} 
+      mx="auto" 
+      p={{ base: 4, md: 6 }}
+      w="full"
+    >
+      <Heading 
+        as="h1" 
+        size={{ base: "md", md: "lg" }} 
+        mb={{ base: 4, md: 6 }} 
+        textAlign="center"
+      >
         {isEditMode ? messages.pages.unlockEdit : messages.pages.unlock}
       </Heading>
 
       <form onSubmit={handleSubmit} aria-label={messages.a11y.profileForm}>
-        <VStack gap={4}>
+        <VStack gap={{ base: 3, md: 4 }}>
           <Field.Root
             invalid={touched.username && Boolean(errors.username)}
           >
@@ -162,7 +172,7 @@ export function ProfileForm({ initialValues, onSubmit }: ProfileFormProps) {
           <Button
             type="submit"
             width="full"
-            size="lg"
+            size={{ base: "md", md: "lg" }}
             loading={isSubmitting}
             disabled={isSubmitting}
           >

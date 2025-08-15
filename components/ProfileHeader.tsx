@@ -1,6 +1,6 @@
 'use client'
 
-import { Box, Flex, Text, Button, Spacer } from '@chakra-ui/react'
+import { Box, Flex, Text, Button } from '@chakra-ui/react'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { getProfile, type Profile } from '@/lib/profile-storage'
@@ -32,23 +32,44 @@ export function ProfileHeader() {
   }
 
   return (
-    <Box p={4} borderBottom="1px">
-      <Flex align="center" maxWidth="1200px" mx="auto">
-        <Box>
-          <Text fontWeight="semibold" fontSize="md">
+    <Box p={{ base: 3, md: 4 }} borderBottom="1px">
+      <Flex 
+        align={{ base: "flex-start", sm: "center" }} 
+        direction={{ base: "column", sm: "row" }}
+        gap={{ base: 3, sm: 0 }}
+        maxWidth="1200px" 
+        mx="auto"
+      >
+        <Box flex="1" minW={0}>
+          <Text 
+            fontWeight="semibold" 
+            fontSize={{ base: "sm", md: "md" }}
+            truncate
+          >
             {profile.username}
           </Text>
-          <Text fontSize="sm">
+          <Text 
+            fontSize={{ base: "xs", md: "sm" }}
+            color="gray.600"
+            _dark={{ color: "gray.400" }}
+            truncate
+          >
             {profile.jobTitle}
           </Text>
         </Box>
-        <Spacer />
-        <Flex gap={3}>
+        <Flex 
+          gap={{ base: 2, md: 3 }}
+          direction={{ base: "row", sm: "row" }}
+          align="center"
+          w={{ base: "full", sm: "auto" }}
+          justify={{ base: "flex-end", sm: "flex-end" }}
+        >
           <Button
             variant="outline"
             size="sm"
             onClick={handleEditProfile}
             aria-label={messages.a11y.editProfile}
+            flexShrink={0}
           >
             {messages.profile.edit}
           </Button>
