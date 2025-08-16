@@ -1,6 +1,7 @@
 'use client'
 
 import { useQuery } from '@apollo/client'
+import { useRef, useEffect, useState } from 'react'
 import { Grid, Box, Text, Button, Spinner, VStack } from '@chakra-ui/react'
 import Image from 'next/image'
 import { GET_CHARACTERS } from '@/lib/apollo-client'
@@ -14,14 +15,23 @@ interface CharacterGridProps {
 }
 
 export function CharacterGrid({ page, onCharacterClick, onPaginationInfoChange }: CharacterGridProps) {
+  const pages = useRef(0);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    if (pages.current && !isLoading && onPaginationInfoChange) {
+          onPaginationInfoChange({ pages: pages.current })
+        }
+  }, [isLoading])
+
   const { loading, error, data, refetch } = useQuery<CharactersResponse, GetCharactersVariables>(
     GET_CHARACTERS,
     {
       variables: { page },
-      errorPolicy: 'all',
       onCompleted: (data) => {
-        if (data?.characters?.info?.pages && onPaginationInfoChange) {
-          onPaginationInfoChange({ pages: data.characters.info.pages })
+        if (data?.characters?.info?.pages) {
+          pages.current = data?.characters?.info?.pages
+          setIsLoading(false)
         }
       }
     }
