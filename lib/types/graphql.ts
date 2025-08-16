@@ -1,0 +1,33 @@
+export interface Character {
+  id: string;
+  name: string;
+  status: string;
+  species: string;
+  type: string;
+  gender: string;
+  image: string;
+  origin: {
+    name: string;
+  };
+  location: {
+    name: string;
+  };
+}
+
+export interface CharactersInfo {
+  count: number;
+  pages: number;
+  next: number | null;
+  prev: number | null;
+}
+
+export interface CharactersResponse {
+  characters: {
+    info: CharactersInfo;
+    results: Character[];
+  };
+}
+
+export interface GetCharactersVariables {
+  page?: number;
+}

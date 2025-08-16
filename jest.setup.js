@@ -19,6 +19,27 @@ global.structuredClone = global.structuredClone || ((obj) => {
 // Mock environment variables for tests
 process.env.NEXT_PUBLIC_CHALLENGE_VERSION = '3.5'
 
+// Mock fetch for Apollo Client
+global.fetch = jest.fn(() =>
+  Promise.resolve({
+    json: () => Promise.resolve({}),
+    text: () => Promise.resolve(''),
+    ok: true,
+    status: 200,
+    statusText: 'OK',
+    headers: new Headers(),
+    url: '',
+    redirected: false,
+    type: 'basic',
+    body: null,
+    bodyUsed: false,
+    clone: function() { return this; },
+    arrayBuffer: () => Promise.resolve(new ArrayBuffer(0)),
+    blob: () => Promise.resolve(new Blob()),
+    formData: () => Promise.resolve(new FormData())
+  })
+)
+
 // Mock matchMedia for Chakra UI and next-themes
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

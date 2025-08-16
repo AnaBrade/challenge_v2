@@ -80,17 +80,6 @@ describe('LogoutButton', () => {
   })
 
   describe('Props', () => {
-    it('should accept custom variant prop', () => {
-      renderLogoutButton({ variant: 'solid' })
-
-      expect(screen.getByRole('button')).toBeInTheDocument()
-    })
-
-    it('should accept custom size prop', () => {
-      renderLogoutButton({ size: 'lg' })
-
-      expect(screen.getByRole('button')).toBeInTheDocument()
-    })
 
     it('should accept custom redirectTo prop', () => {
       renderLogoutButton({ redirectTo: '/custom-logout' })

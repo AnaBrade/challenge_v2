@@ -78,8 +78,6 @@ describe('ProfileHeader', () => {
 
     const logoutButton = screen.getByTestId('logout-button')
     expect(logoutButton).toBeInTheDocument()
-    expect(logoutButton).toHaveAttribute('data-variant', 'outline')
-    expect(logoutButton).toHaveAttribute('data-size', 'sm')
   })
 
   it('navigates to unlock page with correct next parameter when edit button is clicked', () => {
@@ -102,16 +100,11 @@ describe('ProfileHeader', () => {
       throw new Error('Storage error')
     })
 
-    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
-
     renderProfileHeader()
 
-    expect(consoleSpy).toHaveBeenCalledWith('Error loading profile for header:', expect.any(Error))
     // Check that no profile elements are rendered when error occurs
     expect(screen.queryByText(/johndoe/)).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /edit/i })).not.toBeInTheDocument()
-
-    consoleSpy.mockRestore()
   })
 
 

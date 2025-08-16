@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Provider } from "@/components/ui/provider";
+import { ClientProviders } from "@/components/ClientProviders";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -15,10 +15,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body style={{ paddingBottom: '70px' }}>
-        <Provider>
+        <ClientProviders>
           {children}
           <Footer />
-        </Provider>
+        </ClientProviders>
       </body>
     </html>
   );

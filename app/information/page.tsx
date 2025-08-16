@@ -1,12 +1,31 @@
 'use client'
 
-import { Box, Heading, Text } from '@chakra-ui/react'
+import { useState, Suspense } from 'react'
+import { Box, Heading, VStack } from '@chakra-ui/react'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuthCheck } from '@/lib/hooks/use-auth-check'
 import { ProfileHeader } from '@/components/ProfileHeader'
+import { CharacterGrid } from '@/components/CharacterGrid'
+import { Pagination } from '@/components/Pagination'
+import { CharacterModal } from '@/components/CharacterModal'
+import { Character } from '@/lib/types/graphql'
 import { messages } from '@/messages'
 
-export default function InformationPage() {
+function InformationPageContent() {
   const isAuthorized = useAuthCheck()
+  const router = useRouter()
+  const searchParams = useSearchParams()
+
+  // Get current page from URL, default to 1
+  const currentPage = parseInt(searchParams.get('page') || '1', 10)
+
+  // Modal state
+  const [selectedCharacter, setSelectedCharacter] = useState<Character | null>(null)
+  const [isModalOpen, setIsModalOpen] = useState(false)
+
+  // Pagination state
+  const [totalPages, setTotalPages] = useState(1)
+
 
   // Show loading state while checking authorization
   if (!isAuthorized) {
@@ -18,9 +37,36 @@ export default function InformationPage() {
         textAlign="center"
         px={{ base: 4, sm: 6, md: 8 }}
       >
-        <Text fontSize={{ base: "sm", md: "md" }}>{messages.states.loading}</Text>
+        <Box fontSize={{ base: "sm", md: "md" }}>{messages.states.loading}</Box>
       </Box>
     )
+  }
+
+  const handlePageChange = (page: number) => {
+    const params = new URLSearchParams(searchParams.toString())
+    if (page === 1) {
+      params.delete('page')
+    } else {
+      params.set('page', page.toString())
+    }
+
+    const queryString = params.toString()
+    const newUrl = queryString ? `/information?${queryString}` : '/information'
+    router.replace(newUrl)
+  }
+
+  const handleCharacterClick = (character: Character) => {
+    setSelectedCharacter(character)
+    setIsModalOpen(true)
+  }
+
+  const handleModalClose = () => {
+    setIsModalOpen(false)
+    setSelectedCharacter(null)
+  }
+
+  const handlePaginationInfoChange = (info: { pages: number }) => {
+    setTotalPages(info.pages)
   }
 
   return (
@@ -35,17 +81,49 @@ export default function InformationPage() {
         <Heading 
           as="h1" 
           size={{ base: "lg", md: "xl" }} 
-          mb={{ base: 3, md: 4 }}
+          mb={{ base: 6, md: 8 }}
         >
           {messages.pages.information}
         </Heading>
-        <Text mb={{ base: 4, md: 6 }} fontSize={{ base: "sm", md: "md" }}>
-          Character grid will be added in Phase 6
-        </Text>
-        <Text fontSize={{ base: "xs", md: "sm" }} color="gray.600" _dark={{ color: "gray.400" }}>
-          This page will contain the CharacterGrid, Pagination, and CharacterModal components.
-        </Text>
+
+        <VStack gap={{ base: 6, md: 8 }} align="stretch">
+          <CharacterGrid 
+            page={currentPage}
+            onCharacterClick={handleCharacterClick}
+            onPaginationInfoChange={handlePaginationInfoChange}
+          />
+
+          <Pagination 
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        </VStack>
       </Box>
+
+      <CharacterModal
+        character={selectedCharacter}
+        isOpen={isModalOpen}
+        onClose={handleModalClose}
+      />
     </>
+  )
+}
+
+export default function InformationPage() {
+  return (
+    <Suspense fallback={
+      <Box 
+        p={{ base: 4, md: 8 }} 
+        maxWidth="1200px" 
+        mx="auto" 
+        textAlign="center"
+        px={{ base: 4, sm: 6, md: 8 }}
+      >
+        <Box fontSize={{ base: "sm", md: "md" }}>{messages.states.loading}</Box>
+      </Box>
+    }>
+      <InformationPageContent />
+    </Suspense>
   )
 }

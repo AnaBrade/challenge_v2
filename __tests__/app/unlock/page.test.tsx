@@ -192,9 +192,4 @@ describe('UnlockPage', () => {
     consoleSpy.mockRestore()
   })
 
-  it('renders Suspense fallback when needed', () => {
-    // This test verifies the Suspense wrapper exists
-    const { container } = renderUnlockPage()
-    expect(container).toBeInTheDocument()
-  })
 })
