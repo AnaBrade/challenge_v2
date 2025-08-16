@@ -11,30 +11,47 @@ export const apolloClient = new ApolloClient({
       Query: {
         fields: {
           characters: {
-            keyArgs: false,
-            merge(existing, incoming) {
+            // Include page in cache key to distinguish between different pages
+            keyArgs: ['page'],
+            merge(_existing, incoming) {
               return incoming
             },
           },
         },
       },
+      Character: {
+        // Cache characters by ID for efficient lookups
+        keyFields: ['id'],
+      },
     },
-  }),
-  defaultOptions: {
-    watchQuery: {
-      errorPolicy: 'all',
-    },
-    query: {
-      errorPolicy: 'all',
-    },
-  },
+  })
 })
 
+// Query for character list - includes all fields needed for both grid and modal
 export const GET_CHARACTERS = gql`
   query GetCharacters($page: Int) {
     characters(page: $page) {
-      info { count pages next prev }
-      results { id name image status species type gender origin { name } location { name } }
+      info { 
+        count 
+        pages 
+        next 
+        prev 
+      }
+      results { 
+        id 
+        name 
+        image 
+        status 
+        species
+        type
+        gender
+        origin { 
+          name 
+        }
+        location { 
+          name 
+        }
+      }
     }
   }
 `
