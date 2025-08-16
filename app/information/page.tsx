@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, Suspense } from 'react'
+import { useState, Suspense, useCallback } from 'react'
 import { Box, Heading, VStack } from '@chakra-ui/react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useAuthCheck } from '@/lib/hooks/use-auth-check'
@@ -26,6 +26,19 @@ function InformationPageContent() {
   // Pagination state
   const [totalPages, setTotalPages] = useState(1)
 
+  const handleCharacterClick = useCallback((character: Character) => {
+    setSelectedCharacter(character)
+    setIsModalOpen(true)
+  }, [])
+
+  const handleModalClose = useCallback(() => {
+    setIsModalOpen(false)
+    setSelectedCharacter(null)
+  }, [])
+
+  const handlePaginationInfoChange = useCallback((info: { pages: number }) => {
+    setTotalPages(info.pages)
+  }, [])
 
   // Show loading state while checking authorization
   if (!isAuthorized) {
@@ -53,20 +66,6 @@ function InformationPageContent() {
     const queryString = params.toString()
     const newUrl = queryString ? `/information?${queryString}` : '/information'
     router.replace(newUrl)
-  }
-
-  const handleCharacterClick = (character: Character) => {
-    setSelectedCharacter(character)
-    setIsModalOpen(true)
-  }
-
-  const handleModalClose = () => {
-    setIsModalOpen(false)
-    setSelectedCharacter(null)
-  }
-
-  const handlePaginationInfoChange = (info: { pages: number }) => {
-    setTotalPages(info.pages)
   }
 
   return (

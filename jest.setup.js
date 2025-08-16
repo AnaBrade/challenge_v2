@@ -19,6 +19,15 @@ global.structuredClone = global.structuredClone || ((obj) => {
 // Mock environment variables for tests
 process.env.NEXT_PUBLIC_CHALLENGE_VERSION = '3.5'
 
+// Mock console.error to prevent test noise from security validations
+const originalError = console.error
+beforeEach(() => {
+  console.error = jest.fn()
+})
+afterEach(() => {
+  console.error = originalError
+})
+
 // Mock fetch for Apollo Client
 global.fetch = jest.fn(() =>
   Promise.resolve({

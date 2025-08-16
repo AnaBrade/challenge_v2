@@ -129,7 +129,7 @@ describe('InformationPage', () => {
 
   describe('Authentication Protection', () => {
     it('should call useAuthCheck hook on render', () => {
-      const MockProvider = createMockProvider([])
+      const MockProvider = createMockProvider([successMock])
       render(
         <MockProvider>
           <InformationPage />
@@ -283,11 +283,15 @@ describe('InformationPage', () => {
         expect(screen.getByText('Rick Sanchez')).toBeInTheDocument()
       })
 
+      // Wait for pagination to be properly initialized with totalPages > 1
+      await waitFor(() => {
+        const nextButton = screen.getByRole('button', { name: /next page/i })
+        expect(nextButton).not.toBeDisabled()
+      })
+
+      // Now click the next button to navigate to page 2
       const nextButton = screen.getByRole('button', { name: /next page/i })
       fireEvent.click(nextButton)
-
-      // Simulate URL change to page 2
-      mockSearchParamsGet.mockReturnValue('2')
 
       await waitFor(() => {
         expect(mockReplace).toHaveBeenCalledWith('/information?page=2')

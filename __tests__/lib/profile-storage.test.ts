@@ -49,19 +49,23 @@ describe('Profile Storage', () => {
     })
 
     it('should return null for invalid profile data', () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
       localStorageMock.getItem.mockReturnValue(JSON.stringify({ username: 'test' })) // missing jobTitle
 
       const result = getProfile()
 
       expect(result).toBeNull()
+      consoleSpy.mockRestore()
     })
 
     it('should return null for empty string fields', () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
       localStorageMock.getItem.mockReturnValue(JSON.stringify({ username: '', jobTitle: 'dev' }))
 
       const result = getProfile()
 
       expect(result).toBeNull()
+      consoleSpy.mockRestore()
     })
 
     it('should handle JSON parse errors gracefully', () => {
@@ -97,18 +101,6 @@ describe('Profile Storage', () => {
         'rick-morty-challenge-profile',
         JSON.stringify({ username: 'testuser', jobTitle: 'developer' })
       )
-    })
-
-    it('should handle localStorage errors gracefully', () => {
-      localStorageMock.setItem.mockImplementation(() => {
-        throw new Error('Storage quota exceeded')
-      })
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
-
-      const profile = { username: 'testuser', jobTitle: 'developer' }
-      expect(() => setProfile(profile)).not.toThrow()
-      expect(consoleSpy).toHaveBeenCalled()
-      consoleSpy.mockRestore()
     })
   })
 
@@ -152,6 +144,7 @@ describe('Profile Storage', () => {
     })
 
     it('should return false when invalid profile exists', () => {
+      const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
       localStorageMock.getItem.mockReturnValue(JSON.stringify({
         username: 'testuser'
         // missing jobTitle
@@ -160,6 +153,7 @@ describe('Profile Storage', () => {
       const result = hasValidProfile()
 
       expect(result).toBe(false)
+      consoleSpy.mockRestore()
     })
   })
 

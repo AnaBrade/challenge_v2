@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { useRouter } from 'next/navigation'
 import Home from '@/app/page'
 import { Provider } from '@/components/ui/provider'
@@ -43,23 +43,27 @@ describe('Home Page', () => {
     expect(container.querySelector('.chakra-spinner')).toBeInTheDocument()
   })
 
-  it('redirects to information page when user has valid profile', () => {
+  it('redirects to information page when user has valid profile', async () => {
     ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
 
     renderHome()
 
-    expect(mockPush).toHaveBeenCalledWith('/information')
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledWith('/information')
+    })
   })
 
-  it('redirects to unlock page when user has no valid profile', () => {
+  it('redirects to unlock page when user has no valid profile', async () => {
     ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(false)
 
     renderHome()
 
-    expect(mockPush).toHaveBeenCalledWith('/unlock')
+    await waitFor(() => {
+      expect(mockPush).toHaveBeenCalledWith('/unlock')
+    })
   })
 
-  it('redirects to unlock page when profile check throws error', () => {
+  it('redirects to unlock page when profile check throws error', async () => {
     ;(profileStorage.hasValidProfile as jest.Mock).mockImplementation(() => {
       throw new Error('Storage error')
     })
@@ -68,8 +72,10 @@ describe('Home Page', () => {
 
     renderHome()
 
-    expect(consoleSpy).toHaveBeenCalledWith('Error checking profile on home page:', expect.any(Error))
-    expect(mockPush).toHaveBeenCalledWith('/unlock')
+    await waitFor(() => {
+      expect(consoleSpy).toHaveBeenCalledWith('Error checking profile on home page:', expect.any(Error))
+      expect(mockPush).toHaveBeenCalledWith('/unlock')
+    })
 
     consoleSpy.mockRestore()
   })

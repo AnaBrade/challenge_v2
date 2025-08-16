@@ -54,10 +54,10 @@ export function CharacterModal({ character, isOpen, onClose }: CharacterModalPro
                 {/* Character Image */}
                 <Box
                   position="relative"
-                  aspectRatio="1"
+                  width="200px"
+                  height="200px"
                   borderRadius="md"
                   overflow="hidden"
-                  maxW="200px"
                   mx="auto"
                 >
                   <Image
