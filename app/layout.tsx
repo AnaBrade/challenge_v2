@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body style={{ paddingBottom: '70px' }}>
+      <body style={{ paddingBottom: '70px' }} suppressHydrationWarning>
         <ClientLayout>
           {children}
           <Footer />

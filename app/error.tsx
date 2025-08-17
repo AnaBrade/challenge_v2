@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { Box, Button, Heading, Text, VStack } from '@chakra-ui/react'
 import { messages } from '@/messages'
 
@@ -11,10 +12,16 @@ export default function Error({
   error: Error & { digest?: string }
   reset: () => void
 }) {
+  const router = useRouter()
+
   useEffect(() => {
     // Log error to monitoring service in production
     console.error('Application error:', error)
   }, [error])
+
+  const handleGoHome = () => {
+    router.push('/')
+  }
 
   return (
     <Box 
@@ -65,7 +72,7 @@ export default function Error({
           </Button>
 
           <Button 
-            onClick={() => window.location.href = '/'}
+            onClick={handleGoHome}
             variant="outline"
             size="md"
           >

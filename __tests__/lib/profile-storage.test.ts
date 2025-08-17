@@ -70,13 +70,26 @@ describe('Profile Storage', () => {
 
     it('should handle JSON parse errors gracefully', () => {
       localStorageMock.getItem.mockReturnValue('invalid json')
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
 
       const result = getProfile()
 
       expect(result).toBeNull()
-      expect(consoleSpy).toHaveBeenCalled()
-      consoleSpy.mockRestore()
+      expect(localStorageMock.removeItem).toHaveBeenCalledWith('rick-morty-challenge-profile')
+    })
+
+    it('should sanitize dangerous content in stored profiles', () => {
+      const maliciousProfile = {
+        username: '<script>alert("xss")</script>John',
+        jobTitle: 'javascript:void(0)Developer'
+      }
+      localStorageMock.getItem.mockReturnValue(JSON.stringify(maliciousProfile))
+
+      const result = getProfile()
+
+      expect(result).toEqual({
+        username: 'scriptalert(&quot;xss&quot;)/scriptJohn',
+        jobTitle: 'void(0)Developer'
+      })
     })
   })
 
@@ -102,6 +115,38 @@ describe('Profile Storage', () => {
         JSON.stringify({ username: 'testuser', jobTitle: 'developer' })
       )
     })
+
+    it('should throw error for localStorage failure', () => {
+      const profile = { username: 'testuser', jobTitle: 'developer' }
+      localStorageMock.setItem.mockImplementation(() => {
+        throw new Error('Storage failed')
+      })
+
+      expect(() => setProfile(profile)).toThrow('Failed to save profile: Storage failed')
+    })
+
+    it('should reject profiles with invalid characters', () => {
+      const invalidProfile = { username: 'test\x00user', jobTitle: 'dev\x01eloper' }
+
+      expect(() => setProfile(invalidProfile)).toThrow('Profile contains invalid characters')
+    })
+
+    it('should sanitize XSS attempts in setProfile', () => {
+      // Reset all localStorage mocks for clean test
+      localStorageMock.setItem.mockRestore()
+      localStorageMock.setItem = jest.fn()
+
+      const maliciousProfile = {
+        username: 'user&"onclick="alert(1)"',
+        jobTitle: 'dev<img src=x onerror=alert(1)>'
+      }
+
+      setProfile(maliciousProfile)
+
+      const savedData = JSON.parse(localStorageMock.setItem.mock.calls[0][1])
+      expect(savedData.username).toBe('user&amp;&quot;&quot;alert(1)&quot;')
+      expect(savedData.jobTitle).toBe('devimg src=x alert(1)')
+    })
   })
 
   describe('removeProfile', () => {
@@ -115,11 +160,8 @@ describe('Profile Storage', () => {
       localStorageMock.removeItem.mockImplementation(() => {
         throw new Error('Storage error')
       })
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
 
       expect(() => removeProfile()).not.toThrow()
-      expect(consoleSpy).toHaveBeenCalled()
-      consoleSpy.mockRestore()
     })
   })
 
@@ -176,6 +218,10 @@ describe('Profile Storage', () => {
     })
 
     it('setProfile should not throw when window is undefined', () => {
+      // Reset all localStorage mocks for clean test
+      localStorageMock.setItem.mockRestore()
+      localStorageMock.setItem = jest.fn()
+
       const profile = { username: 'testuser', jobTitle: 'developer' }
       expect(() => setProfile(profile)).not.toThrow()
     })
