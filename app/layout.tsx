@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { ClientProviders } from "@/components/ClientProviders";
 import { Footer } from "@/components/Footer";
+import { ClientLayout } from "@/components/ClientLayout";
 
 export const metadata: Metadata = {
   title: "Rick & Morty Challenge",
@@ -13,12 +13,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body style={{ paddingBottom: '70px' }}>
-        <ClientProviders>
+        <ClientLayout>
           {children}
           <Footer />
-        </ClientProviders>
+        </ClientLayout>
       </body>
     </html>
   );

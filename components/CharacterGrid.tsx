@@ -1,12 +1,13 @@
 'use client'
 
 import { useQuery } from '@apollo/client'
-import { useRef, useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Grid, Box, Text, Button, Spinner, VStack } from '@chakra-ui/react'
 import Image from 'next/image'
 import { GET_CHARACTERS } from '@/lib/apollo-client'
 import { Character, CharactersResponse, GetCharactersVariables } from '@/lib/types/graphql'
 import { messages } from '@/messages'
+import { StatusBadge } from './StatusBadge'
 
 interface CharacterGridProps {
   page: number
@@ -15,27 +16,18 @@ interface CharacterGridProps {
 }
 
 export function CharacterGrid({ page, onCharacterClick, onPaginationInfoChange }: CharacterGridProps) {
-  const pages = useRef(0);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (pages.current && !isLoading && onPaginationInfoChange) {
-          onPaginationInfoChange({ pages: pages.current })
-        }
-  }, [isLoading])
-
   const { loading, error, data, refetch } = useQuery<CharactersResponse, GetCharactersVariables>(
     GET_CHARACTERS,
     {
       variables: { page },
-      onCompleted: (data) => {
-        if (data?.characters?.info?.pages) {
-          pages.current = data?.characters?.info?.pages
-          setIsLoading(false)
-        }
-      }
     }
   )
+
+  useEffect(() => {
+    if (data && onPaginationInfoChange) {
+          onPaginationInfoChange({ pages: data?.characters?.info?.pages || 1 })
+        }
+  }, [data, onPaginationInfoChange])
 
   if (loading) {
     return (
@@ -92,7 +84,7 @@ export function CharacterGrid({ page, onCharacterClick, onPaginationInfoChange }
       role="grid"
       aria-label={messages.a11y.characterGrid}
     >
-      {characters.map((character) => (
+      {characters.map((character, index) => (
         <Box
           key={character.id}
           as="button"
@@ -129,6 +121,7 @@ export function CharacterGrid({ page, onCharacterClick, onPaginationInfoChange }
                 fill
                 style={{ objectFit: 'cover' }}
                 sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                priority={index < 4}
               />
             </Box>
 
@@ -150,17 +143,7 @@ export function CharacterGrid({ page, onCharacterClick, onPaginationInfoChange }
                 {character.species}
               </Text>
 
-              <Text
-                fontSize="sm"
-                color={
-                  character.status === 'Alive' ? 'green.600' :
-                  character.status === 'Dead' ? 'red.600' :
-                  'gray.600'
-                }
-                fontWeight="medium"
-              >
-                {character.status}
-              </Text>
+              <StatusBadge status={character.status} />
             </VStack>
           </VStack>
         </Box>

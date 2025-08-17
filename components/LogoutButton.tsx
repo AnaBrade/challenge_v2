@@ -22,21 +22,11 @@ export function LogoutButton({
   const router = useRouter()
 
   const handleLogout = () => {
-    try {
-      // Clear the user's profile from localStorage
-      removeProfile()
-    } catch (error) {
-      console.error('Error removing profile during logout:', error)
-      // Continue with logout even if profile removal fails
-    }
+    // Clear the user's profile from localStorage
+    removeProfile()
 
-    try {
-      // Navigate to the redirect URL
-      router.push(redirectTo)
-    } catch (error) {
-      console.error('Error navigating during logout:', error)
-      // Could potentially show user feedback here
-    }
+    // Navigate to the redirect URL
+    router.push(redirectTo)
   }
 
   return (

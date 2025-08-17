@@ -16,30 +16,14 @@ export function useAuthCheck(redirectTo: string = '/unlock'): boolean {
   const pathname = usePathname()
 
   useEffect(() => {
-    try {
-      const isAuthenticated = hasValidProfile()
+    const isAuthenticated = hasValidProfile()
 
-      if (!isAuthenticated) {
-        const redirectUrl = `${redirectTo}?next=${encodeURIComponent(pathname)}`
-        router.replace(redirectUrl)
-      }
-    } catch (error) {
-      console.error('Error checking authentication:', error)
-      // On error, treat as not authenticated and redirect
+    if (!isAuthenticated) {
       const redirectUrl = `${redirectTo}?next=${encodeURIComponent(pathname)}`
-      try {
-        router.replace(redirectUrl)
-      } catch (navigationError) {
-        console.error('Error during authentication redirect:', navigationError)
-      }
+      router.replace(redirectUrl)
     }
   }, [router, pathname, redirectTo])
 
   // Return the current authentication status
-  try {
-    return hasValidProfile()
-  } catch (error) {
-    console.error('Error getting authentication status:', error)
-    return false
-  }
+  return hasValidProfile()
 }

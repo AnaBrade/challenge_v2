@@ -153,35 +153,6 @@ describe('useAuthCheck', () => {
       expect(mockReplace).toHaveBeenCalledWith('/unlock?next=%2Finformation%2Ftest%20with%20spaces')
     })
 
-    it('should handle hasValidProfile throwing an error', () => {
-      mockHasValidProfile.mockImplementation(() => {
-        throw new Error('Storage error')
-      })
-
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
-
-      const { result } = renderHook(() => useAuthCheck())
-
-      expect(result.current).toBe(false)
-      expect(mockReplace).toHaveBeenCalledWith('/unlock?next=%2Finformation')
-      expect(consoleSpy).toHaveBeenCalled()
-
-      consoleSpy.mockRestore()
-    })
-
-    it('should handle router.replace throwing an error', () => {
-      mockHasValidProfile.mockReturnValue(false)
-      mockReplace.mockImplementation(() => {
-        throw new Error('Navigation error')
-      })
-
-      const consoleSpy = jest.spyOn(console, 'error').mockImplementation()
-
-      renderHook(() => useAuthCheck())
-
-      expect(consoleSpy).toHaveBeenCalled()
-      consoleSpy.mockRestore()
-    })
   })
 
 })

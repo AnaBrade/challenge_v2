@@ -1,7 +1,6 @@
 'use client'
 
 import {
-  Badge,
   CloseButton,
   DataList,
   Dialog,
@@ -12,6 +11,7 @@ import {
 import Image from 'next/image'
 import { Character } from '@/lib/types/graphql'
 import { messages } from '@/messages'
+import { StatusBadge } from './StatusBadge'
 
 interface CharacterModalProps {
   character: Character | null | undefined
@@ -24,16 +24,6 @@ export function CharacterModal({ character, isOpen, onClose }: CharacterModalPro
     return null
   }
 
-  const getStatusBadgeColor = (status: string) => {
-    switch (status) {
-      case 'Alive':
-        return 'green'
-      case 'Dead':
-        return 'red'
-      default:
-        return 'gray'
-    }
-  }
 
   return (
     <Dialog.Root open={isOpen} onOpenChange={(details) => {
@@ -74,9 +64,7 @@ export function CharacterModal({ character, isOpen, onClose }: CharacterModalPro
                   <DataList.Item>
                     <DataList.ItemLabel>{messages.character.status}</DataList.ItemLabel>
                     <DataList.ItemValue>
-                      <Badge colorPalette={getStatusBadgeColor(character.status)}>
-                        {character.status}
-                      </Badge>
+                      <StatusBadge status={character.status} />
                     </DataList.ItemValue>
                   </DataList.Item>
 

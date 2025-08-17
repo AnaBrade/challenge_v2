@@ -33,23 +33,13 @@ describe('Home Page', () => {
     ;(useRouter as jest.Mock).mockReturnValue(mockRouter)
   })
 
-  it('renders loading state with title and spinner', () => {
-    ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
-
-    const { container } = renderHome()
-
-    expect(screen.getByText('Rick & Morty Challenge')).toBeInTheDocument()
-    expect(screen.getByText('Loading...')).toBeInTheDocument()
-    expect(container.querySelector('.chakra-spinner')).toBeInTheDocument()
-  })
-
   it('redirects to information page when user has valid profile', async () => {
     ;(profileStorage.hasValidProfile as jest.Mock).mockReturnValue(true)
 
     renderHome()
 
     await waitFor(() => {
-      expect(mockPush).toHaveBeenCalledWith('/information')
+      expect(mockPush).toHaveBeenCalledWith('/information?page=1')
     })
   })
 
@@ -63,21 +53,5 @@ describe('Home Page', () => {
     })
   })
 
-  it('redirects to unlock page when profile check throws error', async () => {
-    ;(profileStorage.hasValidProfile as jest.Mock).mockImplementation(() => {
-      throw new Error('Storage error')
-    })
-
-    const consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => {})
-
-    renderHome()
-
-    await waitFor(() => {
-      expect(consoleSpy).toHaveBeenCalledWith('Error checking profile on home page:', expect.any(Error))
-      expect(mockPush).toHaveBeenCalledWith('/unlock')
-    })
-
-    consoleSpy.mockRestore()
-  })
 
 })

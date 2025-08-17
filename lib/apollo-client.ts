@@ -4,28 +4,34 @@ const httpLink = createHttpLink({
   uri: 'https://rickandmortyapi.com/graphql',
 })
 
-export const apolloClient = new ApolloClient({
-  link: httpLink,
-  cache: new InMemoryCache({
-    typePolicies: {
-      Query: {
-        fields: {
-          characters: {
-            // Include page in cache key to distinguish between different pages
-            keyArgs: ['page'],
-            merge(_existing, incoming) {
-              return incoming
+// Handle ApolloClient in SSR mode
+function createApolloClient() {
+  return new ApolloClient({
+    link: httpLink,
+    cache: new InMemoryCache({
+      typePolicies: {
+        Query: {
+          fields: {
+            characters: {
+              // Include page in cache key to distinguish between different pages
+              keyArgs: ['page'],
+              merge(_existing, incoming) {
+                return incoming
+              },
             },
           },
         },
+        Character: {
+          // Cache characters by ID for efficient lookups
+          keyFields: ['id'],
+        },
       },
-      Character: {
-        // Cache characters by ID for efficient lookups
-        keyFields: ['id'],
-      },
-    },
+    }),
+    ssrMode: typeof window === 'undefined',
   })
-})
+}
+
+export const apolloClient = createApolloClient()
 
 // Query for character list - includes all fields needed for both grid and modal
 export const GET_CHARACTERS = gql`

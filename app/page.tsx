@@ -9,33 +9,17 @@ import { messages } from '@/messages'
 export default function Home() {
   const router = useRouter()
   const [isChecking, setIsChecking] = useState(true)
-  const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    // Use setTimeout to ensure this runs after hydration
-    const checkAuth = async () => {
-      try {
-        // Small delay to prevent hydration mismatch
-        await new Promise(resolve => setTimeout(resolve, 0))
+    const hasProfile = hasValidProfile()
 
-        const hasProfile = hasValidProfile()
-
-        if (hasProfile) {
-          router.push('/information')
-        } else {
-          router.push('/unlock')
-        }
-      } catch (error) {
-        console.error('Error checking profile on home page:', error)
-        setError('Unable to check profile status')
-        // Default to unlock page if there's an error
-        router.push('/unlock')
-      } finally {
-        setIsChecking(false)
-      }
+    if (hasProfile) {
+      router.push('/information?page=1')
+    } else {
+      router.push('/unlock')
     }
 
-    checkAuth()
+    setIsChecking(false)
   }, [router])
 
   // Show loading state while checking authentication
@@ -60,7 +44,7 @@ export default function Home() {
         </Heading>
         <Spinner size={{ base: "md", md: "lg" }} mb={4} />
         <Text textAlign="center" fontSize={{ base: "sm", md: "md" }}>
-          {error || messages.states.loading}
+          {messages.states.loading}
         </Text>
       </Box>
     )

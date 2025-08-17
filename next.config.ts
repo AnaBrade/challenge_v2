@@ -10,6 +10,10 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  experimental: {
+    // Reducing bundle size
+    optimizePackageImports: ["@chakra-ui/react"],
+  }
 };
 
 export default nextConfig;
