@@ -15,7 +15,26 @@ function createApolloClient() {
             characters: {
               // Include page in cache key to distinguish between different pages
               keyArgs: ['page'],
-              merge(_existing, incoming) {
+              merge(existing, incoming, { args }) {
+                // For paginated data, we store each page separately
+                // This allows proper caching while maintaining page-specific data
+                if (!existing || !args?.page) {
+                  return incoming
+                }
+
+                // If we have existing data for this page, merge intelligently
+                if (existing.info && incoming.info) {
+                  return {
+                    ...incoming,
+                    info: {
+                      ...existing.info,
+                      ...incoming.info,
+                    },
+                    // For results, prefer incoming data (fresh from server)
+                    results: incoming.results || existing.results || [],
+                  }
+                }
+
                 return incoming
               },
             },
