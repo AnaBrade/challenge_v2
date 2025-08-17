@@ -1,36 +1,177 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rick & Morty Challenge
+
+A Next.js application that displays Rick and Morty character information using the Rick and Morty GraphQL API. This project features user authentication, character browsing with pagination, and responsive design.
+
+## Features
+
+- **User Profile Management**: Create and edit user profiles with username and job title
+- **Character Browser**: Browse Rick and Morty characters with pagination
+- **Character Details**: View detailed information about each character in a modal
+- **Responsive Design**: Mobile-first design with responsive layouts
+- **Dark/Light Theme Support**: Theme switching capabilities
+- **GraphQL Integration**: Uses Apollo Client to fetch data from Rick and Morty API
+- **Type Safety**: Full TypeScript support with custom types
+- **Testing**: Comprehensive test suite with Jest and Testing Library
+- **Accessibility**: Screen reader friendly with proper ARIA labels
+
+## Tech Stack
+
+- **Framework**: Next.js 15.4.6 with App Router
+- **UI Library**: Chakra UI 3.24.2
+- **State Management**: Apollo Client 3.13.9 for GraphQL state
+- **Styling**: Chakra UI with next-themes for theme management
+- **Testing**: Jest 30.0.5 with Testing Library
+- **TypeScript**: Full type safety
+- **Icons**: React Icons 5.5.0
+
+## Project Structure
+
+```
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Home page (redirects based on auth)
+│   ├── layout.tsx         # Root layout with metadata
+│   ├── unlock/            # Profile creation/edit page
+│   └── information/       # Character browsing page
+├── components/            # Reusable React components
+│   ├── CharacterGrid.tsx  # Character grid display
+│   ├── CharacterModal.tsx # Character detail modal
+│   ├── Pagination.tsx     # Pagination controls
+│   ├── ProfileForm.tsx    # User profile form
+│   ├── ProfileHeader.tsx  # Profile display header
+│   └── ui/               # UI components
+├── lib/                   # Utilities and configurations
+│   ├── apollo-client.ts   # GraphQL client setup
+│   ├── profile-storage.ts # Local storage management
+│   ├── hooks/            # Custom React hooks
+│   └── types/            # TypeScript type definitions
+├── messages/             # Internationalization messages
+└── __tests__/            # Test files
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm, yarn, pnpm, or bun
+
+### Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd challenge_v2
+```
+
+2. Install dependencies:
+```bash
+npm install
+# or
+yarn install
+# or
+pnpm install
+```
+
+3. Start the development server:
 ```bash
 npm run dev
 # or
 yarn dev
 # or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Available Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
+- `npm run test:coverage` - Run tests with coverage report
 
-## Learn More
+## Application Flow
 
-To learn more about Next.js, take a look at the following resources:
+1. **Home Page** (`/`): Checks if user has a valid profile
+   - If profile exists → redirects to `/information`
+   - If no profile → redirects to `/unlock`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Profile Setup** (`/unlock`): User creates or edits their profile
+   - Form validation for username and job title
+   - Saves profile to localStorage
+   - Redirects to information page
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+3. **Character Browser** (`/information`): Main application interface
+   - Displays paginated character grid
+   - Click characters to view details in modal
+   - Profile header with edit/logout options
+   - URL-based pagination (`?page=1`)
 
-## Deploy on Vercel
+## API Integration
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The application integrates with the [Rick and Morty GraphQL API](https://rickandmortyapi.com/graphql):
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Endpoint**: `https://rickandmortyapi.com/graphql`
+- **Query**: Fetches character data including name, image, status, species, origin, and location
+- **Caching**: Apollo Client handles caching with page-based cache keys
+- **Images**: Next.js Image component with optimized loading
+
+## Testing
+
+The project includes comprehensive tests:
+
+```bash
+# Run all tests
+npm test
+
+# Run tests with coverage
+npm run test:coverage
+
+# Run tests in watch mode
+npm run test:watch
+```
+
+Test coverage includes:
+- Component rendering and user interactions
+- GraphQL query mocking
+- Profile storage functionality
+- Authentication flow
+- Pagination logic
+
+## Responsive Design
+
+The application is mobile-first with responsive breakpoints:
+- **Base**: Mobile (< 768px)
+- **SM**: Small tablets (≥ 768px)
+- **MD**: Desktop (≥ 992px)
+
+## Authentication
+
+Simple localStorage-based authentication:
+- User profiles stored locally
+- Profile validation on page access
+- Logout clears stored data
+- Protected routes redirect to profile creation
+
+## Performance Optimizations
+
+- **Image Optimization**: Next.js Image component with remote patterns
+- **Bundle Optimization**: Chakra UI package imports optimization
+- **GraphQL Caching**: Apollo Client with type policies
+- **Code Splitting**: Next.js automatic code splitting
+- **TypeScript**: Compile-time optimizations
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## License
+
+This project is part of a coding challenge and is for educational purposes.
