@@ -19,9 +19,36 @@ function isValid(obj: unknown) {
   )
 }
 
-// Simple sanitization
+// Comprehensive sanitization to prevent XSS attacks
 function sanitize(str: string): string {
-  return str.trim().replace(/[<>]/g, '').substring(0, 50)
+  if (typeof str !== 'string') return ''
+
+  // Remove all HTML tags and potentially dangerous characters
+  const cleaned = str
+    .trim()
+    .replace(/[<>]/g, '') // Remove angle brackets
+    .replace(/[&"']/g, (match) => {
+      // HTML entity encode dangerous characters
+      const entities: Record<string, string> = {
+        '&': '&amp;',
+        '"': '&quot;',
+        "'": '&#x27;'
+      }
+      return entities[match] || match
+    })
+    .replace(/javascript:/gi, '') // Remove javascript: protocol
+    .replace(/data:/gi, '') // Remove data: protocol
+    .replace(/vbscript:/gi, '') // Remove vbscript: protocol
+    .replace(/on\w+=/gi, '') // Remove event handlers like onclick=
+    .substring(0, 50) // Limit length
+
+  // Additional validation: only allow alphanumeric, spaces, and common punctuation
+  const validPattern = /^[a-zA-Z0-9\s\-_.,!?@#$%^&*()+={}[\]:;"'|\\<>/]*$/
+  if (!validPattern.test(cleaned)) {
+    throw new Error('Profile contains invalid characters')
+  }
+
+  return cleaned
 }
 
 export function getProfile(): Profile | null {
@@ -36,8 +63,8 @@ export function getProfile(): Profile | null {
     if (!isValid(parsed)) {
       try {
         localStorage.removeItem(PROFILE_STORAGE_KEY)
-      } catch (error) {
-        console.error('Error removing profile from localStorage:', error)
+      } catch {
+        // Silently fail cleanup - not critical
       }
       return null
     }
@@ -46,13 +73,13 @@ export function getProfile(): Profile | null {
       username: sanitize(parsed.username),
       jobTitle: sanitize(parsed.jobTitle)
     }
-  } catch (error) {
-    console.error('Error reading profile from localStorage:', error)
+  } catch {
+    // Invalid JSON or other parsing error - remove corrupted data
     try {
       localStorage.removeItem(PROFILE_STORAGE_KEY)
-    } catch (error) {
-        console.error('Error removing profile from localStorage:', error)
-      }
+    } catch {
+      // Silently fail cleanup - not critical
+    }
     return null
   }
 }
@@ -72,8 +99,7 @@ export function setProfile(profile: Profile): void {
   try {
     localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(cleaned))
   } catch (error) {
-    console.error('Error saving profile to localStorage:', error)
-    throw error
+    throw new Error(`Failed to save profile: ${error instanceof Error ? error.message : 'Unknown error'}`)
   }
 }
 
@@ -81,8 +107,8 @@ export function removeProfile(): void {
   if (typeof window === 'undefined') return
   try {
     localStorage.removeItem(PROFILE_STORAGE_KEY)
-  } catch (error) {
-    console.error('Error removing profile from localStorage:', error)
+  } catch {
+    // Silently fail - not critical for user experience
   }
 }
 
