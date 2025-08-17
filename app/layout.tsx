@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { ClientLayout } from "@/components/ClientLayout";
+import { messages } from "@/messages";
 
 export const metadata: Metadata = {
-  title: "Rick & Morty Challenge",
-  description: "Next.js challenge with Rick & Morty GraphQL API",
+  title: messages.metadata.title,
+  description: messages.metadata.description,
 };
 
 export default function RootLayout({

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { messages } from '@/messages'
 
 export default function GlobalError({
   error,
@@ -32,7 +33,7 @@ export default function GlobalError({
             marginBottom: '1rem', 
             color: '#e53e3e' 
           }}>
-            Critical Error
+            {messages.errors.criticalError}
           </h1>
 
           <p style={{ 
@@ -41,8 +42,7 @@ export default function GlobalError({
             color: '#4a5568',
             maxWidth: '32rem'
           }}>
-            A critical error occurred that prevented the application from loading properly. 
-            Please refresh the page or contact support if the problem persists.
+            {messages.errors.criticalErrorDescription}
           </p>
 
           <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
@@ -58,7 +58,7 @@ export default function GlobalError({
                 cursor: 'pointer'
               }}
             >
-              Try Again
+              {messages.ui.tryAgain}
             </button>
 
             <button 
@@ -73,7 +73,7 @@ export default function GlobalError({
                 cursor: 'pointer'
               }}
             >
-              Go Home
+              {messages.ui.goHome}
             </button>
           </div>
         </div>

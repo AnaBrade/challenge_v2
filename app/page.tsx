@@ -62,7 +62,7 @@ export default function Home() {
       px={{ base: 4, sm: 6, md: 8 }}
     >
       <Text textAlign="center" fontSize={{ base: "sm", md: "md" }}>
-        Redirecting...
+        {messages.ui.redirecting}
       </Text>
     </Box>
   )

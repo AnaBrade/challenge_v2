@@ -23,12 +23,7 @@ export const messages = {
   // Navigation messages
   navigation: {
     previous: 'Previous',
-    next: 'Next',
-    page: 'Page',
-    of: 'of',
-    goToPage: 'Go to page',
-    firstPage: 'Go to first page',
-    lastPage: 'Go to last page'
+    next: 'Next'
   },
 
   // Footer messages
@@ -38,15 +33,12 @@ export const messages = {
 
   // Character modal messages
   character: {
-    details: 'Character Details',
-    close: 'Close',
     status: 'Status',
     species: 'Species',
     type: 'Type',
     gender: 'Gender',
     origin: 'Origin',
     location: 'Location',
-    episodes: 'Episodes',
     unknown: 'Unknown'
   },
 
@@ -65,7 +57,6 @@ export const messages = {
     characterCard: 'Character card',
     characterImage: 'Character image for',
     pagination: 'Pagination navigation',
-    modal: 'Character details modal',
     closeModal: 'Close modal',
     editProfile: 'Edit your profile',
     logout: 'Logout from application'
@@ -73,21 +64,28 @@ export const messages = {
 
   // Form validation messages
   validation: {
-    required: 'This field is required',
     minLength: (min: number) => `Must be at least ${min} characters`,
-    maxLength: (max: number) => `Must be no more than ${max} characters`,
-    invalidFormat: 'Invalid format'
+    maxLength: (max: number) => `Must be no more than ${max} characters`
   },
 
   // General UI text
   ui: {
-    save: 'Save',
-    cancel: 'Cancel',
-    confirm: 'Confirm',
-    delete: 'Delete',
-    edit: 'Edit',
-    view: 'View',
-    back: 'Back',
-    continue: 'Continue'
+    tryAgain: 'Try Again',
+    goHome: 'Go Home',
+    redirecting: 'Redirecting...'
+  },
+
+  // Error handling messages
+  errors: {
+    criticalError: 'Critical Error',
+    criticalErrorDescription: 'A critical error occurred that prevented the application from loading properly. Please refresh the page or contact support if the problem persists.',
+    unexpectedError: 'Oops! Something went wrong',
+    unexpectedErrorDescription: 'We encountered an unexpected error. This has been logged and our team will investigate.'
+  },
+
+  // App metadata
+  metadata: {
+    title: 'Rick & Morty Challenge',
+    description: 'Next.js challenge with Rick & Morty GraphQL API'
   }
 }

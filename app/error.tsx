@@ -2,6 +2,7 @@
 
 import { useEffect } from 'react'
 import { Box, Button, Heading, Text, VStack } from '@chakra-ui/react'
+import { messages } from '@/messages'
 
 export default function Error({
   error,
@@ -31,11 +32,11 @@ export default function Error({
           size={{ base: "lg", md: "xl" }}
           color="red.500"
         >
-          Oops! Something went wrong
+          {messages.errors.unexpectedError}
         </Heading>
 
         <Text fontSize={{ base: "md", md: "lg" }} color="gray.600">
-          We encountered an unexpected error. This has been logged and our team will investigate.
+          {messages.errors.unexpectedErrorDescription}
         </Text>
 
         {process.env.NODE_ENV === 'development' && (
@@ -60,7 +61,7 @@ export default function Error({
             colorScheme="blue" 
             size="lg"
           >
-            Try Again
+            {messages.ui.tryAgain}
           </Button>
 
           <Button 
@@ -68,7 +69,7 @@ export default function Error({
             variant="outline"
             size="md"
           >
-            Go Home
+            {messages.ui.goHome}
           </Button>
         </VStack>
       </VStack>
