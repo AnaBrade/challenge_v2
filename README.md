@@ -2,6 +2,10 @@
 
 A Next.js application that displays Rick and Morty character information using the Rick and Morty GraphQL API. This project features user authentication, character browsing with pagination, and responsive design.
 
+## Demo
+
+https://rick-and-morty-challenge-kfkf.vercel.app
+
 ## Features
 
 - **User Profile Management**: Create and edit user profiles with username and job title
