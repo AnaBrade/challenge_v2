@@ -48,6 +48,34 @@ A Next.js application that displays Rick and Morty character information using t
 └── __tests__/            # Test files
 ```
 
+## Key Assumptions & Solution Choices
+
+**Authentication Strategy:**
+- **Assumption**: Client-side authentication sufficient for demo
+- **Choice**: localStorage over cookies/JWT tokens
+- **Rationale**: Meets requirements without backend complexity
+
+## Improvement Areas for Production
+
+**Security Improvements:**
+- Improve basic XSS sanitization (`replace(/[<>]/g, '')`)
+- Implement server side authentication
+- ADD CSRF protection and security headers
+
+**Infrastructure Improvements:**
+- Add backend database for user data persistence
+- Setup CI/CD pipeline and deployment automation
+- Add monitoring, logging, and error tracking
+
+**Performance Improvements:**
+- Add caching layer in addition to ApolloCache (Redis or similar)
+- Add offline support 
+- Add prefetching of adjacent pages
+
+**Scalability Improvements:**
+- Add user session management or timeouts
+- Add rate limiting and error recovery strategies
+
 ## Getting Started
 
 ### Prerequisites
